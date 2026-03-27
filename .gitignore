@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Auth & Config (sensitive)
+auth/
+config/work-helper.json
+config/feishu-api-map-*.json
+
+# Output
+output/
+
+# OMC runtime
+.omc/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Screenshots
+*.png
