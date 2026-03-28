@@ -84,12 +84,6 @@ node scripts/notify.mjs \
   --data '{"skill":"weekly-report","title":"周报 {{date_range}}"}'
 ```
 
-### Step 10: 可选 - 关联项目看板
-
-如用户要求在周报中引用项目看板：
-- 使用 `insertBitableLink` 在周报末尾嵌入项目看板多维表格链接
-- 或手动追加"项目进度"章节并附上看板 URL
-
 ## 输入
 
 | 参数 | 必填 | 默认值 | 说明 |
