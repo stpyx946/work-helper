@@ -12,6 +12,10 @@ output/
 # OMC runtime
 .omc/
 
+# Claude Code local
+.claude/
+.claude-plugin/
+
 # OS
 .DS_Store
 Thumbs.db
