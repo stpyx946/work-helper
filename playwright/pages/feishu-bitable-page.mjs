@@ -546,4 +546,62 @@ export class FeishuBitablePage extends BasePage {
     // 点击新行第一个单元格
     await this._clickFirstCell();
   }
+
+  // ===== 已有多维表格操作 =====
+
+  /**
+   * 打开已有的多维表格
+   * @param {string} url - 多维表格 URL
+   */
+  async openBitable(url) {
+    await this.navigateTo(url);
+    await this.page.waitForTimeout(3000);
+    await this._dismissGuides();
+    await this._closeAIOverlays();
+  }
+
+  /**
+   * 向已打开的多维表格追加数据行
+   * @param {Array<{name: string}>} fields - 字段定义（需要与表格列一致）
+   * @param {Array<Object>} rows - 数据行
+   */
+  async addRows(fields, rows) {
+    await this._closeAIOverlays();
+    for (let i = 0; i < rows.length; i++) {
+      await this._addRow();
+      const row = rows[i];
+      for (let colIdx = 0; colIdx < fields.length; colIdx++) {
+        const value = row[fields[colIdx].name];
+        if (value !== undefined && value !== null) {
+          await this.page.keyboard.type(String(value), { delay: 20 });
+        }
+        if (colIdx < fields.length - 1) {
+          await this.page.keyboard.press('Tab');
+          await this.page.waitForTimeout(300);
+        }
+      }
+      await this.page.keyboard.press('Escape');
+      await this.page.waitForTimeout(300);
+    }
+  }
+
+  /**
+   * 更新指定单元格内容（通过行列索引定位）
+   * @param {number} rowIndex - 行索引（0-based，不含表头）
+   * @param {number} colIndex - 列索引（0-based，不含行号列）
+   * @param {string} value - 新值
+   */
+  async updateCell(rowIndex, colIndex, value) {
+    await this._closeAIOverlays();
+    const box = await this._getCanvasBounds();
+    // 行号区约 70px，默认列宽约 270px，默认行高约 40px
+    const cellX = box.x + 70 + colIndex * 270 + 135;
+    const cellY = box.y + 40 + rowIndex * 40 + 20;
+    await this.page.mouse.dblclick(Math.min(cellX, box.x + box.width - 30), Math.min(cellY, box.y + box.height - 20));
+    await this.page.waitForTimeout(500);
+    await this.page.keyboard.press('Control+A');
+    await this.page.keyboard.type(String(value), { delay: 20 });
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(300);
+  }
 }

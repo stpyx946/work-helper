@@ -77,6 +77,18 @@ node scripts/notify.mjs \
   --data '{"skill":"prd","title":"{{project_name}} PRD"}'
 ```
 
+### Step 8: 可选 - 关联项目看板
+
+如用户要求关联项目看板多维表格：
+```bash
+# 在文档末尾插入看板链接
+node scripts/feishu-project-board.mjs \
+  --user {{user}} \
+  --action init \
+  --title "{{project_name}}项目看板"
+```
+然后在文档中使用 `insertBitableLink` 嵌入看板 URL。
+
 ## 输入
 
 | 参数 | 必填 | 默认值 | 说明 |

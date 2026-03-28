@@ -49,6 +49,11 @@ wrapFeishuOperation('create_doc', async () => {
       { maxRetries: 1 }
     );
 
+    // 可选：在文档末尾嵌入多维表格链接
+    if (params.embedBitable) {
+      await docPage.insertBitableLink(params.embedBitable, '项目看板');
+    }
+
     return result;
   } finally {
     await browser.close();

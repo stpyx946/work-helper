@@ -384,6 +384,43 @@ export class FeishuDocPage extends BasePage {
   }
 
   /**
+   * 在文档中插入多维表格链接（粘贴 URL 后飞书自动识别并转为嵌入块）
+   * @param {string} bitableUrl - 多维表格 URL
+   * @param {string} [label] - 可选的链接显示文字
+   */
+  async insertBitableLink(bitableUrl, label) {
+    // 确保光标在文档末尾
+    await this.page.keyboard.press('Control+End');
+    await this.page.waitForTimeout(300);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(300);
+
+    if (label) {
+      // 输入标题文字
+      await this.page.keyboard.type(label, { delay: 15 });
+      await this.page.keyboard.press('Enter');
+      await this.page.waitForTimeout(200);
+    }
+
+    // 粘贴多维表格 URL
+    await this.page.keyboard.type(bitableUrl, { delay: 10 });
+    await this.page.waitForTimeout(1500);
+
+    // 飞书可能弹出"是否嵌入"的提示，点击确认或等待自动消失
+    try {
+      const embedBtn = this.page.locator('text=嵌入, :text("嵌入"), [class*="embed"] button').first();
+      if (await embedBtn.isVisible({ timeout: 2000 })) {
+        await embedBtn.click();
+        await this.page.waitForTimeout(1000);
+      }
+    } catch {}
+
+    // 换行继续
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(500);
+  }
+
+  /**
    * 读取文档内容为 Markdown
    */
   async readDoc(docUrl) {
