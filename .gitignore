@@ -4,6 +4,7 @@ node_modules/
 # Auth & Config (sensitive)
 auth/
 config/work-helper.json
+config/projects.json
 config/feishu-api-map-*.json
 
 # Output
@@ -15,6 +16,9 @@ output/
 # Claude Code local
 .claude/
 .claude-plugin/
+
+# IDE
+.idea/
 
 # OS
 .DS_Store
