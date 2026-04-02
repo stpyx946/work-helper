@@ -1,5 +1,10 @@
 # Work-Helper 项目指令
 
+> **注意**: 飞书自动化能力已集成到 sp-governance 插件，本项目保持独立可用。
+> 本项目中的飞书相关代码（scripts/feishu-*.mjs、playwright/、skills/feishu/）持续维护，可与 sp-governance 能力共存互补。
+> 集成日期: 2026-04-01
+
+
 本项目是一个 Claude Code 本地插件，通过 Skills + Templates + Playwright 自动化日常工作。
 
 ## 架构
